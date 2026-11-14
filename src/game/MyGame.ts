@@ -73,6 +73,7 @@ export interface GameState {
   gameStarted: boolean;
   roomEnded: boolean;
   gameRestart: boolean;
+  settings: Settings;
 }
 
 export function createMyGame(settings: Settings) {
@@ -101,7 +102,11 @@ export function createMyGame(settings: Settings) {
       reset: ({ G, ctx, random }: { G: GameState; ctx: any; random: any }) => {
         const onlineDeckP1 = G.onlineDeckP1;
 
-        const initialState = createInitialState(settings, random, onlineDeckP1);
+        const initialState = createInitialState(
+          G.settings ?? settings,
+          random,
+          onlineDeckP1,
+        );
 
         Object.assign(G, initialState);
         G.onlineDeckP1 = onlineDeckP1;
@@ -322,6 +327,7 @@ function createInitialState(
     gameStarted: !settings.game.isOnline,
     roomEnded: false,
     gameRestart: false,
+    settings,
   };
 }
 
